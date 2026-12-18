@@ -1,0 +1,435 @@
+# Akira Rider Detekt Configuration
+
+build:
+  maxIssues: 100
+  weights:
+    complexity: 2
+    LongParameterList: 1
+    style: 1
+    comments: 1
+
+console-reports:
+  active: true
+  exclude:
+    - ProjectStatisticsReport
+    - ComplexityReport
+    - NotificationReport
+    - FindBugsReport
+    - BuildFailureReport
+
+output-reports:
+  active: true
+  exclude:
+    - ProjectStatisticsReport
+    - ComplexityReport
+    - NotificationReport
+    - FindBugsReport
+    - BuildFailureReport
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+style:
+  MaxLineLength:
+    maxLineLength: 120
+    excludePackageStatements: true
+    excludeImportStatements: true
+    excludeCommentStatements: true
+  WildcardImport:
+    active: true
+    excludeImports:
+      - 'io.mockk.*'
+      - 'kotlinx.coroutines.*'
+      - 'androidx.compose.*'
+  UnusedImports:
+    active: true
+  UnusedPrivateMember:
+    active: true
+    allowedNames:
+      - 'TAG'
+      - 'Companion'
+  MagicNumber:
+    active: true
+    ignoredNumbers: [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 1000]
+  MandatoryBracesIfStatements:
+    active: true
+  MandatoryBracesLoops:
+    active: true
+  ReturnCount:
+    max: 5
+    excludedFunctions:
+      - 'describeContents'
+      - 'writeToParcel'
+
+complexity:
+  LongMethod:
+    threshold: 60
+    ignoreOverridden: true
+    ignoreSingleExpression: true
+  LongParameterList:
+    threshold: 6
+    ignoreDefaultValues: true
+    functionThreshold: 6
+    constructorThreshold: 7
+  ComplexCondition:
+    threshold: 4
+  ComplexInterface:
+    threshold: 10
+  ComplexMethod:
+    threshold: 15
+    ignoreSingleExpression: true
+    ignoreOverridden: true
+  LabeledExpression:
+    active: true
+  LargeClass:
+    threshold: 600
+  NestedBlockDepth:
+    threshold: 4
+  TooManyFunctions:
+    thresholdInFiles: 15
+    thresholdInClasses: 15
+    thresholdInInterfaces: 15
+    thresholdInObjects: 15
+    thresholdInEnums: 15
+    ignoreDeprecated: false
+    ignorePrivate: false
+    ignoreOverridden: false
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+    excludedExceptionNames:
+      - 'Exception'
+      - 'Throwable'
+  ExceptionRaisedInUnexpectedLocation:
+    active: true
+    excludedMethods:
+      - 'runBlocking'
+      - 'runTest'
+      - 'test'
+
+formatting:
+  Indentation:
+    active: true
+    indentSize: 4
+    continuationIndentSize: 4
+  MaximumLineLength:
+    active: true
+    maxLineLength: 120
+  MultiLineIfElse:
+    active: true
+  NoConsecutiveBlankLines:
+    active: true
+  NoEmptyFirstLineInMethodBlock:
+    active: true
+  NoMultipleSpaces:
+    active: true
+  NoTrailingSpaces:
+    active: true
+  NoWildcardImports:
+    active: true
+  PackageDeclaration:
+    active: true
+  SpacingAroundBinaryOperators:
+    active: true
+  SpacingAroundColon:
+    active: true
+  SpacingAroundComma:
+    active: true
+  SpacingAroundCurlyBraces:
+    active: true
+  SpacingAroundDot:
+    active: true
+  SpacingAroundKeywords:
+    active: true
+  SpacingAroundOperators:
+    active: true
+  SpacingAroundParentheses:
+    active: true
+  SpacingAroundRangeOperator:
+    active: true
+  SpacingAroundSemicolon:
+    active: true
+  StringTemplateFormatting:
+    active: true
+  TrailingCommaOnCallSite:
+    active: true
+  TrailingCommaOnDeclarationSite:
+    active: true
+
+naming:
+  ClassNaming:
+    active: true
+  FunctionNaming:
+    active: true
+  VariableNaming:
+    active: true
+    exclude: '(_|ID|URL|HTTP|JSON|XML|SQL|BLE|GPS|OEM|SDK|API|UI|DI|MVP|MVVM|BLE|BLE)'
+  MemberNameEqualsClassName:
+    active: true
+  NoNameShadowing:
+    active: true
+  TopLevelPropertyNaming:
+    active: true
+
+comments:
+  CommentOverPrivateFunction:
+    active: false
+  CommentOverPrivateProperty:
+    active: false
+  EndOfSentenceFormat:
+    active: true
+  UndocumentedPublicClass:
+    active: true
+    allowedAnnotations:
+      - 'Composable'
+      - 'HiltAndroidApp'
+      - 'AndroidEntryPoint'
+      - 'InstallIn'
+      - 'Module'
+      - 'Provides'
+      - 'Singleton'
+      - 'Inject'
+      - 'Entity'
+      - 'Dao'
+      - 'Database'
+      - 'TypeConverters'
+
+errors:
+  ErrorProne:
+    active: true
+  ReturnFromFinally:
+    active: true
+  NotImplementedFunction:
+    active: true
+  PrivatePropertyName:
+    active: true
+  RedundantExplicitType:
+    active: true
+  UnnecessaryAbstractClass:
+    active: true
+  UnreachableCode:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UselessPostfixExpression:
+    active: true
+  WrongPropertyName:
+    active: true
+
+potential-bugs:
+  DuplicateCaseInWhenExpression:
+    active: true
+  EqualsAlwaysReturnsTrueOrFalse:
+    active: true
+  EqualsNullCall:
+    active: true
+  ExplicitGarbageCollectionCall:
+    active: true
+  FloatPrecisionEqualityCheck:
+    active: true
+  ForLoopThatDoesntUseLoopVariable:
+    active: true
+  InvalidRange:
+    active: true
+  IteratorHasNextCallsNext:
+    active: true
+  IteratorNextWithoutHasNextCall:
+    active: true
+  LateinitPropertyNotInitialized:
+    active: true
+  NullSafeEqualityCheck:
+    active: true
+  RandomWithoutSeed:
+    active: true
+  ReturnFromFinally:
+    active: true
+  SpellChecking:
+    active: false
+  StringFormat:
+    active: true
+  SuspiciousTodo:
+    active: true
+  UnsafeCallOnNullableType:
+    active: true
+  UnusedPrivateMember:
+    active: true
+  WrongEqualsTypeParameter:
+    active: true
+
+style:
+  ForbiddenComment:
+    active: false
+  ForbiddenImport:
+    active: false
+  ForbiddenMethodCall:
+    active: false
+  FunctionOnlyReturningConstant:
+    active: true
+  LoopWithTooManyJumpStatements:
+    active: true
+  MandatoryBracesIfStatements:
+    active: true
+  MandatoryBracesLoops:
+    active: true
+  MaxLineLength:
+    active: true
+  MayBeConst:
+    active: true
+  ModifierOrder:
+    active: true
+  NestedClassesVisibility:
+    active: true
+  NewLineAtEndOfFile:
+    active: true
+  NoEmptyFirstLineInMethodBlock:
+    active: true
+  ObjectLiteralToLambda:
+    active: true
+  OptionalAbstractKeyword:
+    active: true
+  OptionalUnit:
+    active: true
+  OptionalWhenBraces:
+    active: true
+  ProtectedMemberInFinalClass:
+    active: true
+  RedundantExplicitType:
+    active: true
+  RedundantHigherOrderFunctionUsage:
+    active: true
+  ReturnCount:
+    active: true
+  SafeCast:
+    active: true
+  UnnecessaryAnnotationUseSiteTarget:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryInheritance:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryParentheses:
+    active: true
+  UntilInsteadOfRangeTo:
+    active: true
+  UnusedImports:
+    active: true
+  UnusedPrivateMember:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UselessPostfixExpression:
+    active: true
+  WildcardImport:
+    active: true
+
+complexity:
+  ComplexCondition:
+    active: true
+  ComplexInterface:
+    active: true
+  ComplexMethod:
+    active: true
+  LabeledExpression:
+    active: true
+  LargeClass:
+    active: true
+  LongMethod:
+    active: true
+  LongParameterList:
+    active: true
+  NestedBlockDepth:
+    active: true
+  TooManyFunctions:
+    active: true
+
+exceptions:
+  ExceptionRaisedInUnexpectedLocation:
+    active: true
+  NotImplementedDeclaration:
+    active: true
+  ReturnFromFinally:
+    active: true
+  SwallowedException:
+    active: true
+  ThrowingExceptionFromFinally:
+    active: true
+  TooGenericExceptionCaught:
+    active: true
+
+formatting:
+  CommentSpacing:
+    active: true
+  FinalNewline:
+    active: true
+  Indentation:
+    active: true
+  MaximumLineLength:
+    active: true
+  MultiLineIfElse:
+    active: true
+  NoConsecutiveBlankLines:
+    active: true
+  NoEmptyFirstLineInMethodBlock:
+    active: true
+  NoMultipleSpaces:
+    active: true
+  NoTrailingSpaces:
+    active: true
+  NoWildcardImports:
+    active: true
+  PackageDeclaration:
+    active: true
+  SpacingAroundBinaryOperators:
+    active: true
+  SpacingAroundColon:
+    active: true
+  SpacingAroundComma:
+    active: true
+  SpacingAroundCurlyBraces:
+    active: true
+  SpacingAroundDot:
+    active: true
+  SpacingAroundKeywords:
+    active: true
+  SpacingAroundOperators:
+    active: true
+  SpacingAroundParentheses:
+    active: true
+  SpacingAroundRangeOperator:
+    active: true
+  SpacingAroundSemicolon:
+    active: true
+  StringTemplateFormatting:
+    active: true
+  TrailingCommaOnCallSite:
+    active: true
+  TrailingCommaOnDeclarationSite:
+    active: true
+
+comments:
+  CommentOverPrivateFunction:
+    active: false
+  CommentOverPrivateProperty:
+    active: false
+  EndOfSentenceFormat:
+    active: true
+  UndocumentedPublicClass:
+    active: true
+    allowedAnnotations:
+      - 'Composable'
+      - 'HiltAndroidApp'
+      - 'AndroidEntryPoint'
+      - 'InstallIn'
+      - 'Module'
+      - 'Provides'
+      - 'Singleton'
+      - 'Inject'
+      - 'Entity'
+      - 'Dao'
+      - 'Database'
+      - 'TypeConverters'
+      - 'Serializable'

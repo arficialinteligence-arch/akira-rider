@@ -1,0 +1,65 @@
+# Akira Rider .gitignore
+
+# Gradle
+.gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
+local.properties
+*.local.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.apk
+*.ap_
+*.aab
+*.so
+*.jar
+*.class
+
+# Generated
+generated/
+*.generated.*
+
+# Logs
+*.log
+
+# Test reports
+test-results/
+*.xml
+
+# Hilt
+*.hilt/
+
+# Room
+schemas/
+
+# Compose
+compose/
+
+# KSP
+ksp/
+
+# Protobuf
+proto/
+
+# Cache
+.caches/
+
+# Profiling
+*.hprof
+*.trace

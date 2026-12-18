@@ -1,0 +1,72 @@
+name: Build Akira Rider APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Permite lanzarlo manualmente desde la web
+
+jobs:
+  build:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # 1. Checkout del código
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configurar JDK 17 (requerido por AGP 8.5 + Kotlin 2.0)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      # 3. Configurar Android SDK
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          ndk-version: r27b
+          build-tools-version: '34.0.0'
+          cache: true
+
+      # 4. Permiso de ejecución para gradlew
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # 5. Cache de Gradle (acelera builds siguientes)
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      # 6. Compilar Debug APK
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      # 7. Subir APK como artifact (descargable desde Actions)
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: akira-rider-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+      # 8. También subir APK release si se compila (opcional)
+      - name: Upload Release APK (if exists)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akira-rider-release-apk
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 30

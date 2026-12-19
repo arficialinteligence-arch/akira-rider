@@ -35,14 +35,7 @@ jobs:
             build-tools;34.0.0
             cmdline-tools;latest
 
-      # 4. Instalar Gradle 8.5 manualmente (evita cache service caído)
-      - name: Install Gradle 8.5
-        run: |
-          wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip -O /tmp/gradle-8.5-bin.zip
-          unzip -q /tmp/gradle-8.5-bin.zip -d /opt
-          echo "/opt/gradle-8.5/bin" >> $GITHUB_PATH
-
-      # 5. Cache de Gradle (acelera builds siguientes)
+      # 4. Cache de Gradle (acelera builds siguientes)
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
@@ -53,7 +46,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # 6. Compilar Debug APK
+      # 5. Compilar Debug APK (usar gradle del runner - ya preinstalado)
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 

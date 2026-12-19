@@ -34,7 +34,6 @@ jobs:
             platforms;android-34
             build-tools;34.0.0
             ndk;27.0.12077973
-          cache: gradle
 
       # 4. Permiso de ejecución para gradlew
       - name: Make gradlew executable

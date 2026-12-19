@@ -46,7 +46,19 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # 5. Compilar Debug APK (usar gradle del runner - ya preinstalado)
+      # 5. Verificar/Instalar Gradle 8.5 (runner puede no tenerlo)
+      - name: Setup Gradle
+        run: |
+          if ! command -v gradle &> /dev/null; then
+            echo "Gradle not found, installing 8.5..."
+            wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip -O /tmp/gradle-8.5-bin.zip
+            unzip -q /tmp/gradle-8.5-bin.zip -d /opt
+            echo "/opt/gradle-8.5/bin" >> $GITHUB_PATH
+          else
+            echo "Gradle found: $(gradle --version | head -1)"
+          fi
+
+      # 6. Compilar Debug APK
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 

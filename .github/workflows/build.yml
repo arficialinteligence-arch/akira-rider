@@ -34,8 +34,15 @@ jobs:
             platforms;android-34
             build-tools;34.0.0
             ndk;27.0.12077973
+          cache: gradle
 
-      # 4. Cache de Gradle (acelera builds siguientes)
+      # 4. Instalar Gradle 8.5 (system-wide, no wrapper)
+      - name: Set up Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 8.5
+
+      # 5. Cache de Gradle (acelera builds siguientes)
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
@@ -46,11 +53,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # 5. Compilar Debug APK (usar wrapper del proyecto - ya es 8.5)
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      # 6. Compilar Debug APK (usar gradle del sistema, NO wrapper)
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       # 7. Subir APK como artifact (descargable desde Actions)
       - name: Upload Debug APK

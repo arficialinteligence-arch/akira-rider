@@ -35,11 +35,7 @@ jobs:
             build-tools;34.0.0
             ndk;27.0.12077973
 
-      # 4. Permiso de ejecución para gradlew
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-
-      # 5. Cache de Gradle (acelera builds siguientes)
+      # 4. Cache de Gradle (acelera builds siguientes)
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
@@ -50,11 +46,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # 6. Compilar Debug APK
+      # 5. Compilar Debug APK (usar gradle del sistema, no wrapper)
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace
 
-      # 7. Subir APK como artifact (descargable desde Actions)
+      # 6. Subir APK como artifact (descargable desde Actions)
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -62,7 +58,7 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
-      # 8. También subir APK release si se compila (opcional)
+      # 7. También subir APK release si se compila (opcional)
       - name: Upload Release APK (if exists)
         if: always()
         uses: actions/upload-artifact@v4

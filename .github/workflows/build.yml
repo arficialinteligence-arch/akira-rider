@@ -26,13 +26,14 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      # 3. Configurar Android SDK (sintaxis correcta v3)
+      # 3. Configurar Android SDK (sintaxis v3 - solo packages)
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 34
-          ndk-version: 27.0.12077973
-          build-tools-version: 34.0.0
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+            cmdline-tools;latest
           cache: gradle
 
       # 4. Instalar Gradle 8.5 (system-wide, no wrapper)

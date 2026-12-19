@@ -30,13 +30,17 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: platforms;android-34 build-tools;34.0.0
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+            cmdline-tools;latest
 
-      # 4. Instalar Gradle 8.5 (system-wide, no wrapper)
+      # 4. Instalar Gradle 8.5 (system-wide, no wrapper) - cache disabled por problemas de servicio GitHub
       - name: Set up Gradle
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: 8.5
+          cache-disabled: true
 
       # 5. Cache de Gradle (acelera builds siguientes)
       - name: Cache Gradle packages

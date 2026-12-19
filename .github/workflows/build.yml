@@ -50,11 +50,13 @@ jobs:
       # 5. Verificar/Instalar Gradle 8.5 y compilar en mismo step (PATH persiste)
       - name: Build Debug APK
         run: |
+          set -euo pipefail
           GRADLE_BIN="/opt/gradle-8.5/bin/gradle"
           if [ ! -f "$GRADLE_BIN" ]; then
             echo "Installing Gradle 8.5..."
-            curl -sL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o /tmp/gradle-8.5-bin.zip
+            curl -fSL --retry 3 https://services.gradle.org/distributions/gradle-8.5-bin.zip -o /tmp/gradle-8.5-bin.zip
             unzip -q /tmp/gradle-8.5-bin.zip -d /opt
+            [ -f "$GRADLE_BIN" ] || { echo "ERROR: Gradle binary not found after install"; exit 1; }
           fi
           "$GRADLE_BIN" assembleDebug --no-daemon --stacktrace
 
